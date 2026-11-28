@@ -1,0 +1,5 @@
+{
+  "meta.title": "学术 PPT 制作",
+  "meta.description": "按 Markdown 大纲生成原生可编辑的学术幻灯片（组会汇报、学位答辩、学术会议报告）。内置 31 种学术页型、四套配色主题、三层 QA 闸门（内容 / 布局 R01-R16 / 渲染目检）、公式三级（Unicode / OMML 原生 / 截图兜底）、动画、讲稿 DOCX 导出、xlsx/csv 数据直读出图，以及套用你自己模板的槽位填充。需要 Python 3.10+ 与 python-pptx；COM 渲染目检另需 Windows 且本机安装 PowerPoint。",
+  "meta.detail": "docs/DETAIL.zh.md"
+}

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Academic page types feeding a three-layer QA gate">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F9FC"/>
+      <stop offset="1" stop-color="#EAF0F7"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F2F6FB"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="300" fill="url(#bg)"/>
+
+  <!-- section captions -->
+  <text x="30" y="38" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0A2540">Page types → outline</text>
+  <text x="404" y="38" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0A2540">QA gate (0 error to ship)</text>
+
+  <!-- slide 1: title + bullets -->
+  <g>
+    <rect x="30" y="58" width="120" height="76" rx="7" fill="url(#card)" stroke="#D3DEEB"/>
+    <rect x="42" y="70" width="74" height="9" rx="2.5" fill="#1B5FA8"/>
+    <rect x="42" y="88" width="92" height="6" rx="2" fill="#9DB4CE"/>
+    <rect x="42" y="101" width="84" height="6" rx="2" fill="#9DB4CE"/>
+    <rect x="42" y="114" width="62" height="6" rx="2" fill="#C9D6E4"/>
+    <circle cx="139" cy="126" r="4" fill="#E6C46D"/>
+  </g>
+
+  <!-- slide 2: two columns -->
+  <g>
+    <rect x="30" y="146" width="120" height="76" rx="7" fill="url(#card)" stroke="#D3DEEB"/>
+    <rect x="42" y="158" width="56" height="8" rx="2.5" fill="#1B5FA8"/>
+    <rect x="42" y="176" width="44" height="34" rx="3" fill="#DCE7F2"/>
+    <rect x="94" y="176" width="44" height="34" rx="3" fill="#DCE7F2"/>
+    <rect x="48" y="184" width="32" height="5" rx="2" fill="#9DB4CE"/>
+    <rect x="100" y="184" width="32" height="5" rx="2" fill="#9DB4CE"/>
+    <rect x="48" y="196" width="24" height="5" rx="2" fill="#C9D6E4"/>
+    <rect x="100" y="196" width="26" height="5" rx="2" fill="#C9D6E4"/>
+  </g>
+
+  <!-- slide 3: native chart -->
+  <g>
+    <rect x="30" y="234" width="120" height="46" rx="7" fill="url(#card)" stroke="#D3DEEB"/>
+    <rect x="42" y="244" width="52" height="6" rx="2" fill="#1B5FA8"/>
+    <rect x="44" y="264" width="10" height="10" rx="1.5" fill="#1B5FA8"/>
+    <rect x="60" y="258" width="10" height="16" rx="1.5" fill="#1B5FA8"/>
+    <rect x="76" y="262" width="10" height="12" rx="1.5" fill="#9DB4CE"/>
+    <rect x="92" y="252" width="10" height="22" rx="1.5" fill="#E6C46D"/>
+    <path d="M112 274 L134 274" stroke="#C9D6E4" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- arrow into the gate -->
+  <path d="M168 168 C 208 168, 214 168, 244 168" fill="none" stroke="#1B5FA8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M238 161 L 250 168 L 238 175" fill="none" stroke="#1B5FA8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- three gate stages -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <!-- stage frames -->
+    <g>
+      <rect x="258" y="64" width="196" height="52" rx="8" fill="#FFFFFF" stroke="#D3DEEB"/>
+      <rect x="258" y="64" width="5" height="52" rx="2.5" fill="#1B5FA8"/>
+      <text x="276" y="86" font-size="12.5" font-weight="700" fill="#0A2540">Content</text>
+      <text x="276" y="103" font-size="10.5" fill="#5A6B7D">placeholders · field contract</text>
+      <circle cx="437" cy="90" r="9" fill="#E4F0EA"/>
+      <path d="M432.5 90 L 436 93.5 L 442 86.5" fill="none" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <g>
+      <rect x="258" y="128" width="196" height="52" rx="8" fill="#FFFFFF" stroke="#D3DEEB"/>
+      <rect x="258" y="128" width="5" height="52" rx="2.5" fill="#1B5FA8"/>
+      <text x="276" y="150" font-size="12.5" font-weight="700" fill="#0A2540">Layout R01–R16</text>
+      <text x="276" y="167" font-size="10.5" fill="#5A6B7D">18pt body · overflow · overlap</text>
+      <circle cx="437" cy="154" r="9" fill="#E4F0EA"/>
+      <path d="M432.5 154 L 436 157.5 L 442 150.5" fill="none" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <g>
+      <rect x="258" y="192" width="196" height="52" rx="8" fill="#FFFFFF" stroke="#D3DEEB"/>
+      <rect x="258" y="192" width="5" height="52" rx="2.5" fill="#1B5FA8"/>
+      <text x="276" y="214" font-size="12.5" font-weight="700" fill="#0A2540">Render check</text>
+      <text x="276" y="231" font-size="10.5" fill="#5A6B7D">page PNGs · eye pass</text>
+      <circle cx="437" cy="218" r="9" fill="#E4F0EA"/>
+      <path d="M432.5 218 L 436 221.5 L 442 214.5" fill="none" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- output deck -->
+  <path d="M462 154 L 486 154" fill="none" stroke="#1B5FA8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M480 147 L 492 154 L 480 161" fill="none" stroke="#1B5FA8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g>
+    <rect x="500" y="104" width="112" height="100" rx="9" fill="#FFFFFF" stroke="#C9D6E4"/>
+    <rect x="514" y="118" width="56" height="8" rx="2.5" fill="#1B5FA8"/>
+    <rect x="514" y="136" width="84" height="6" rx="2" fill="#9DB4CE"/>
+    <rect x="514" y="149" width="70" height="6" rx="2" fill="#9DB4CE"/>
+    <rect x="514" y="162" width="46" height="6" rx="2" fill="#C9D6E4"/>
+    <circle cx="588" cy="184" r="11" fill="#2E7D5B"/>
+    <path d="M582.5 184 L 586.5 188 L 594 179.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="556" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#2E7D5B">deck.pptx</text>
+  </g>
+
+  <text x="30" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#7C8FA3">native text · tables · charts · OMML formulas — no pasted images</text>
+</svg>

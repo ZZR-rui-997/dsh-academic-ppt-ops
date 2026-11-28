@@ -1,0 +1,34 @@
+{
+  "name": "blue_gray",
+  "desc": "蓝灰沉稳主题：低饱和蓝灰主色，柔和高对比。适合工程汇报与阶段性展示。",
+  "colors": {
+    "primary": "2E4057",
+    "accent": "4F81BD",
+    "text": "1F2933",
+    "muted": "5C6B73",
+    "bg": "F7F9FB",
+    "bg_soft": "EAF0F4",
+    "ok": "009E73",
+    "warn": "E69F00",
+    "chart_cycle": ["33658A", "D55E00", "009E73", "E69F00", "CC79A7", "86BBD6", "F0E442"]
+  },
+  "fonts": {
+    "heading": "微软雅黑",
+    "body": "微软雅黑",
+    "latin": "Arial"
+  },
+  "type_scale": {
+    "cover_title": 40,
+    "page_title": 26,
+    "section": 30,
+    "body": 18,
+    "caption": 12,
+    "chart_axis": 18,
+    "chart_label": 14
+  },
+  "rules": {
+    "max_colors_on_page": 3,
+    "min_body_pt": 18,
+    "margin_in": 0.5
+  }
+}
