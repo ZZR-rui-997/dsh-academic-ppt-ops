@@ -106,7 +106,7 @@
 - `limits`: 左栏不足；`future`: 右栏未来工作。竖分隔线。主动交出弱点。
 
 ### blockers（组会专用）
-- `issue`/`blockers`: 卡点；`options`: 备选方案；`questions` 或 `ask`: 需老师判断的事（橙色框）。
+- `issue`/`blockers`: 卡点；`options`: 备选方案；`questions` / `ask` / `questions_for_advisor`（同 plan 页的键名）: 需老师判断的事（橙色框）。
 
 ### plan（组会末页，不是致谢）
 - `headline`（兼作页标题）、`items`: 下一步计划、`ask`/`questions_for_advisor`: 请示事项（底部框）。

@@ -10,7 +10,7 @@
 - 常用场景排序：组会 > 答辩 > 会议报告（按实际改）
 
 ## 外观偏好
-- 默认主题：academic_blue（可选 gray_white / blue_gray / thu_violet，或自建主题 json）
+- 默认主题：academic_blue（可选 gray_white / blue_gray / violet_academic，或自建主题 json）
 - 字体要求：微软雅黑（本机）+ Arial（西文）；如需对外分发改用思源黑体（见 design_rules 字体许可）
 - 是否要页码：是（右下角）
 - 是否要导航条/进度条：否（默认学术克制；答辩可用目录页代替）

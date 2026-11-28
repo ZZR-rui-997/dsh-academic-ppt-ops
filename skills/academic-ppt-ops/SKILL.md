@@ -3,11 +3,12 @@ name: academic-ppt-ops
 description: >
   学术 PPT 制作 skill——组会汇报、学位答辩、学术会议报告三大场景的原生可编辑
   PPTX 生成与修改。31 种学术页型（骨架/内容/强调/分析/学术五组）、四主题
-  （academic_blue/gray_white/blue_gray/thu_violet 清华紫）、三层 QA 闸门
+  （academic_blue/gray_white/blue_gray/violet_academic 低饱和紫）、三层 QA 闸门
   （内容占位/布局守卫 R01-R16/COM 渲染目检）、公式三级（Unicode/OMML/MathML）、
   模拟动画嵌入、模板槽位填充（套用户自备模板）、讲稿 DOCX 导出、数据直读出图。
   组会/答辩/汇报/做 PPT/改 PPT/出图表页/写公式页/套模板时先读。
 metadata:
+  version: 1.0.1
   author: ZZR-rui-997
   tags: [ppt, pptx, slides, academic, defense, groupmeeting, presentation, qa]
 ---
@@ -83,7 +84,7 @@ metadata:
 
 ## 主题（4 个，`themes/*.json`）
 
-`academic_blue`（默认）/ `gray_white`（近黑主色）/ `blue_gray`（低饱和）/ `thu_violet`
+`academic_blue`（默认）/ `gray_white`（近黑主色）/ `blue_gray`（低饱和）/ `violet_academic`
 （紫金）。主题只是配色 + 字号 + 装饰开关的 JSON，可复制一份改色自建；不含任何模板文件。
 
 ## QA 规则全文
@@ -129,5 +130,5 @@ R01-R16 见 `references/qa_rules.md`；qa_report.json 字段说明同文件。�
 ## 第三方素材
 
 本包不附带任何第三方模板、主题母版或图片素材；`themes/*.json` 是纯参数文件。
-`references/design_rules.md` 里引用的版式思路来自一份公开发布的清华主题模板
+`references/design_rules.md` 里引用的版式思路来自公开发布的学术模板
 （CC BY-NC-SA 4.0），仅作设计参考、**未**打包进本包。详见包根 `THIRD_PARTY.md`。

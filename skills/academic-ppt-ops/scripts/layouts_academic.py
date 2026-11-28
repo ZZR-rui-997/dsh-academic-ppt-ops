@@ -335,8 +335,10 @@ def blockers(slide, theme, f, ctx):
     warns = []
     # 布局：head 在内容框上方，卡距 1.35in；内容框 h0.75 与下一张 head（y-0.5）留 0.1in 间隙
     cards = [("卡点", f.get("issue") or f.get("blockers"),
-              "accent", 3.25), ("备选方案", f.get("options"), "primary", 4.6),
-             ("需老师判断", f.get("questions") or f.get("ask"), "warn", 5.95)]
+              "accent", 3.3), ("备选方案", f.get("options"), "primary", 4.85),
+             ("需老师判断",
+              f.get("questions") or f.get("ask") or f.get("questions_for_advisor"),
+              "warn", 6.4)]
     for head, val, color, y in cards:
         deckkit.add_text(slide, theme, BODY_L, y - 0.5, BODY_W, 0.45, head,
                          size=18, bold=True, color=color)

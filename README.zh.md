@@ -13,7 +13,7 @@
 - **讲稿导出 DOCX**：outline 的 `notes:` 字段按页变成讲稿，一页一节。
 - **数据直读出图**：`chart:` 页指向 `.xlsx`/`.csv`，build 时自动展开成原生图表的类目与系列。
 - **模板槽位**：索引你自己那份 `template.pptx`，再按显式 `slide` + `shape_id` 填文字/图片槽位；模板的不可编辑装饰一律不动。
-- **四套配色主题**（`academic_blue` / `gray_white` / `blue_gray` / `thu_violet`），每套只是一个 JSON：色板 + 字号档位 + 装饰开关，复制一份就能改成自己的。
+- **四套配色主题**（`academic_blue` / `gray_white` / `blue_gray` / `violet_academic`），每套只是一个 JSON：色板 + 字号档位 + 装饰开关，复制一份就能改成自己的。
 
 ## 目录结构
 
@@ -62,11 +62,29 @@ python scripts/qa_visual.py  out/deck.pptx --out-dir out/render
 
 依赖：Python 3.10+，`python-pptx`、`Pillow`、`lxml`（按 python-pptx 1.0.2 测试）；`python-docx` 只用于讲稿导出，`pandas` 只用于读 xlsx/csv 数据文件。不需要联网，不需要 `matplotlib`，不需要 `jinja2`。
 
+### 先跑一遍（不用先写大纲）
+
+包里带了两份**纯合成**示例大纲，数字与结论都是虚构的，只演示页型与字段：
+
+```bash
+cd skills/academic-ppt-ops
+python scripts/build_deck.py examples/outline_demo.md -o out/demo.pptx   # 13 页，含原生可编辑图表
+python scripts/qa_content.py out/demo.pptx
+python scripts/qa_layout.py  out/demo.pptx
+```
+
+`examples/outline_demo.md` 覆盖 cover / overview / section / background / method /
+framework / result_chart / table_page / statement / blockers / plan / backup，
+不需要任何外部图片或数据文件。改法见 `examples/README.md`。
+
+三套 QA 的通过线是 `0 error`；warn 要逐条看过。framework 这类流程图页会稳定命中
+R09（元素数 >6）——那是启发式计数，四步流程图 = 8 个文本框 + 脚注，属设计内。
+
 ## 如实的限制
 
 - **依赖 Python 生态。** 构建走 python-pptx，装不上它就什么都跑不了；这不是纯提示词配方。
 - **渲染目检需要 Windows + 本机 PowerPoint。** `qa_visual.py` 通过 COM 调 PowerPoint（`.ps1` 辅助脚本）导出每页 PNG。macOS/Linux，或 Windows 但没装 PowerPoint 时这一层跑不了：跳过它，改用布局 QA 的几何数据 + contact sheet 目检，并在交付时说明。
-- **不含任何第三方主题素材。** 包里只有配色参数——没有任何第三方模板 pptx、母版或预览图。版式规则参考了一份 CC BY-NC-SA 4.0 的清华主题模板，但**故意不再分发**它，见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+- **不含任何第三方主题素材。** 包里只有配色参数——没有任何第三方模板 pptx、母版或预览图。版式规则归纳自公开发布的学术模板（其中一份为 CC BY-NC-SA 4.0），但**不分发其任何文件**，见 [THIRD_PARTY.md](THIRD_PARTY.md)。
 - **QA 闸门管版式，不管内容真假。** 它验文字是否放得下、字号是否达标、元素是否重叠；验不了你的数据与结论对不对。缺字段标「待补」，不许编。
 - **不附带示例 outline。** 内容必须来自你自己的材料；skill 明确禁止编造数据、引用与结果。
 - **字体只写名字，不内嵌。** 请只用你有权使用和分发的字体。

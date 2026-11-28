@@ -13,7 +13,7 @@ Installing the bundle registers the `academic-ppt-ops` skill, so the agent loads
 - **Speaker notes → DOCX**: the `notes:` field of the outline becomes a speaking script, one section per slide.
 - **Data-direct charts**: point a `chart:` page at an `.xlsx`/`.csv` file and the build expands it into native chart categories and series.
 - **Template slots**: index a `template.pptx` you already own, then fill its text/image slots by explicit `slide` + `shape_id` — the template's non-editable decorations are never touched.
-- **Four colour themes** (`academic_blue`, `gray_white`, `blue_gray`, `thu_violet`), each a plain JSON of palette, type scale and decoration flags, so you can copy one and make your own.
+- **Four colour themes** (`academic_blue`, `gray_white`, `blue_gray`, `violet_academic`), each a plain JSON of palette, type scale and decoration flags, so you can copy one and make your own.
 
 ## What is inside
 
@@ -61,6 +61,26 @@ python scripts/qa_visual.py  out/deck.pptx --out-dir out/render
 ```
 
 Requirements: Python 3.10+ with `python-pptx`, `Pillow` and `lxml` (tested with python-pptx 1.0.2); `python-docx` only for the speech export, `pandas` only for reading xlsx/csv data files. No network access, no `matplotlib`, no `jinja2`.
+
+### Run the demo first (no outline needed)
+
+Two **synthetic** outlines ship with the package — invented topics, numbers and
+conclusions, purely to show the page types and their fields:
+
+```bash
+cd skills/academic-ppt-ops
+python scripts/build_deck.py examples/outline_demo.md -o out/demo.pptx   # 13 pages, native editable chart
+python scripts/qa_content.py out/demo.pptx
+python scripts/qa_layout.py  out/demo.pptx
+```
+
+`examples/outline_demo.md` exercises cover / overview / section / background / method /
+framework / result_chart / table_page / statement / blockers / plan / backup and needs no
+external images or data files. See `examples/README.md` for how to adapt it.
+
+Pass line for all three QA gates is `0 error`; read every warn. Framework-style flow
+pages will always trip R09 (element count > 6) — it is a heuristic count: a four-step
+flow is eight text boxes plus a footnote, which is by design.
 
 ## Honest limits
 

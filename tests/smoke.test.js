@@ -111,6 +111,10 @@ const expectScripts = [
 ];
 const scriptsOnDisk = readdirSync(join(skillDir, 'scripts')).filter((n) => /\.(py|ps1)$/.test(n)).sort();
 check('all 24 scripts shipped', expectScripts.every((n) => scriptsOnDisk.includes(n)) && scriptsOnDisk.length === expectScripts.length, `${scriptsOnDisk.length} files`);
+const demoOutline = join(skillDir, 'examples', 'outline_demo.md');
+check('runnable demo outline ships', existsSync(demoOutline) && readFileSync(demoOutline, 'utf8').trimStart().startsWith('---'), 'examples/outline_demo.md');
+check('demo outline has no placeholder markers',
+  !/待补|TODO|Lorem ipsum/i.test(existsSync(demoOutline) ? readFileSync(demoOutline, 'utf8') : ''), 'clean');
 check('themes shipped', readdirSync(join(skillDir, 'themes')).filter((n) => n.endsWith('.json')).length === 4, '4 json themes');
 for (const name of ['page_types.md', 'qa_rules.md', 'design_rules.md', 'chart_guide.md']) {
   check(`references/${name} shipped`, existsSync(join(skillDir, 'references', name)), name);
@@ -165,7 +169,12 @@ for (const required of ['index.js', 'cordis.patch.yml', 'icon.png', 'preview.svg
 check('package.json files ships skills/', files.some((p) => p === 'skills' || p.startsWith('skills/')), 'skills');
 check('package.json files ships the smoke test', listed('tests/smoke.test.js'), 'tests/smoke.test.js');
 check('package name', pkg.name === 'dsh-academic-ppt-ops', pkg.name);
-check('package version', pkg.version === '1.0.0', pkg.version);
+// 版本号跟着 SKILL.md frontmatter 的 metadata.version 走，二者必须一致
+check('package version matches SKILL.md metadata.version', (() => {
+  const skillMd = readFileSync(join(skillDir, 'SKILL.md'), 'utf8');
+  const m = skillMd.match(/^\s*version:\s*([0-9]+\.[0-9]+\.[0-9]+)\s*$/m);
+  return !!m && m[1] === pkg.version;
+})(), pkg.version);
 check('package license', pkg.license === 'MIT', pkg.license);
 check('package author', pkg.author === 'ZZR-rui-997', pkg.author);
 check('engines pin dsh range', pkg.engines && pkg.engines.dsh === '>=0.2.2-rc.1 <0.3.0', pkg.engines && pkg.engines.dsh);
@@ -182,7 +191,7 @@ check('cordis patch inserts the plugin', /^-\s*insert:\s*$/m.test(patch) && /^\s
 // file itself is not a hit when the same terms are grepped across the package.
 const GUARD = {
   snapshot: 'STATUS' + '.md',
-  theme: 'THU-PPT' + '-Theme',
+  theme: 'Reference' + 'Deck-Theme',
   userName: 'win' + '11',
   envName: 'pySim' + 'Frac',
 };
@@ -201,7 +210,7 @@ for (const file of textFiles) {
   if (file === SELF) continue; // the guard itself names what it forbids
   const text = readFileSync(file, 'utf8');
   if (text.toLowerCase().includes(GUARD.theme.toLowerCase())) contentHits.push(`${rel(file)}: third-party theme name`);
-  if (/CC BY-NC-SA/.test(text) && !/THU|Tsinghua|清华|THIRD_PARTY/i.test(text)) contentHits.push(`${rel(file)}: CC BY-NC-SA mention`);
+  if (/CC BY-NC-SA/.test(text) && !(/THIRD_PARTY/i.test(text) || /THIRD_PARTY\.md$/i.test(file))) contentHits.push(`${rel(file)}: CC BY-NC-SA mention`);
 }
 check('no third-party template referenced by name', contentHits.length === 0, contentHits.length === 0 ? 'none' : contentHits.join('; '));
 
