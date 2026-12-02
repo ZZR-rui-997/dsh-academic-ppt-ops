@@ -197,14 +197,16 @@ const GUARD = {
 };
 const baseName = (f) => f.split(/[\\/]/).pop();
 
-const allowedExt = new Set(['.js', '.json', '.yml', '.md', '.svg', '.png', '.py', '.ps1']);
+// .xsd / .txt / .yaml: the absorbed Apache-2.0 material (OOXML schema set, upstream
+// LICENSE.txt) and its absorbed-registry.yaml are plain-text sources, not assets.
+const allowedExt = new Set(['.js', '.json', '.yml', '.yaml', '.md', '.svg', '.png', '.py', '.ps1', '.xsd', '.txt']);
 const badExt = allFiles.filter((f) => extname(f) !== '' && !allowedExt.has(extname(f).toLowerCase()));
-check('no file type outside the source whitelist', badExt.length === 0, badExt.length === 0 ? 'only js/json/yml/md/svg/png/py/ps1 + LICENSE' : badExt.map(rel).join(', '));
+check('no file type outside the source whitelist', badExt.length === 0, badExt.length === 0 ? 'only js/json/yml/yaml/md/svg/png/py/ps1/xsd/txt + LICENSE' : badExt.map(rel).join(', '));
 check('LICENSE is extensionless MIT text', extname(join(ROOT, 'LICENSE')) === '' && readFileSync(join(ROOT, 'LICENSE'), 'utf8').startsWith('MIT License'), 'LICENSE');
 check('no build artifacts in the package', !existsSync(join(ROOT, '_build')) && !existsSync(join(ROOT, 'dist')), 'no _build/ dist/');
 const badNames = allFiles.filter((f) => /\.(pptx|pptm|potx|zip|7z|rar)$/i.test(f) || baseName(f) === GUARD.snapshot || baseName(f).toLowerCase().includes(GUARD.theme.toLowerCase()));
 check(`no deck/archive/${GUARD.snapshot}/third-party theme files`, badNames.length === 0, badNames.length === 0 ? 'none' : badNames.map(rel).join(', '));
-const textFiles = allFiles.filter((f) => /\.(md|json|yml|js|py|ps1|svg)$/.test(f));
+const textFiles = allFiles.filter((f) => /\.(md|json|yml|yaml|js|py|ps1|svg|xsd|txt)$/.test(f));
 const contentHits = [];
 for (const file of textFiles) {
   if (file === SELF) continue; // the guard itself names what it forbids

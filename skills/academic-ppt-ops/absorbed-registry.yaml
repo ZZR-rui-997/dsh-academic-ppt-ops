@@ -1,0 +1,39 @@
+# absorbed-registry.yaml — academic-ppt-ops 能力吸收登记表
+# 规则: 每条吸收 = 来源 + 位置 + 形态；此后每次吸收必须在此追加一行，否则不算完成。
+
+registry:
+  # ---- 2026-12-02 第二阶段（goal-85cd7310）：GitHub 高星调研后资产级吸收 ----
+  - source: anthropics/skills 的 skills/pptx (GitHub ★203k 级, 目录级 Apache-2.0)
+    date: 2026-12-02
+    form: 可执行资产（OOXML 校验层整组：schema 驱动 validators + soffice 渲染 + 缩略/清稿工具）
+    at: absorbed/anthropic-pptx/
+    asset_files:
+      - absorbed/anthropic-pptx/SKILL.md 28365B（原始工作流口径，仅参照不接管路由）
+      - absorbed/anthropic-pptx/scripts/office/validate.py + soffice.py
+      - absorbed/anthropic-pptx/scripts/office/validators/{base.py, pptx.py, redlining.py, docx.py}
+      - absorbed/anthropic-pptx/scripts/office/helpers/{pptx_slide.py, pptx_theme.py, pptx_chart.py}
+      - absorbed/anthropic-pptx/scripts/{thumbnail.py, slide_text.py, add_slide.py, clean.py, apply_theme.js}
+      - absorbed/anthropic-pptx/schemas/（29 张 XSD：ISO-IEC29500-4_2016 26 张 +
+        ecma opc 4 张 + mce/mc.xsd）
+      - absorbed/anthropic-pptx/LICENSE.txt (Apache-2.0)
+    usage: 结构级校验（schema 驱动 validators/pptx.py）并入 L2 布局守卫之后的
+      第二道独立校验；--original 基线对照校验思路并入改稿场景；thumbnail.py
+      作 COM 渲染目检不可用时的降级路径
+    note: 原仓无 inventory.py（调研报告路径过时）；microsoft wml 扩展 XSD 7 张未下（与本 skill 无关）
+  - source: Gabberflast/academic-pptx-skill (GitHub ★1,759, license 存疑——repo 元数据 MIT 但 SKILL.md 自称 Proprietary 且 LICENSE 文件 404)
+    date: 2026-12-02
+    form: 方法论吸收（常量值重写，不整文件搬运——license 风险规避）
+    at: 常量与清单口径：slide_patterns 11 页型分工 / Breadcrumb Bar 痕迹线 /
+      ghost deck test（幽灵底稿校对法）/ 时间预算表（10min 报告=8-10 页）
+    usage: 页型规划与排练时间预算参照；不得复制其任何文件内容
+  - source: hugohe3/ppt-master (GitHub ~16.6k, MIT)
+    date: 2026-12-02
+    form: 机制参照（DOCX/PDF→pptx 转换链思路，零拷贝）
+    at: 模板槽位填充场景的输入转换参照
+    usage: 需要直接从既有 docx/pdf 生成 pptx 骨架时参照其解析-映射顺序；
+      未搬代码
+  - source: sci-presentations（调研来源，GitHub）
+    date: 2026-12-02
+    form: 机制参照（plan.json 页级 claim+evidence 中间表示）
+    at: 内容占位闸门的中间产物口径参照
+    usage: 页级「主张+证据」计划文件可作 L1 内容占位闸门的机读形态，后续完善时落地

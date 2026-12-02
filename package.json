@@ -1,6 +1,6 @@
 {
   "name": "dsh-academic-ppt-ops",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Generate natively editable academic PowerPoint decks from a Markdown outline: a 31 page-type engine, three-layer QA gates (content, layout R01-R16, render check), native formulas, animations, speaker-note DOCX export, data-direct charts and template-slot filling.",
   "type": "module",
   "license": "MIT",

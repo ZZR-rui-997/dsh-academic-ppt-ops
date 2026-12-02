@@ -8,7 +8,7 @@ description: >
   模拟动画嵌入、模板槽位填充（套用户自备模板）、讲稿 DOCX 导出、数据直读出图。
   组会/答辩/汇报/做 PPT/改 PPT/出图表页/写公式页/套模板时先读。
 metadata:
-  version: 1.0.1
+  version: 1.0.2
   author: ZZR-rui-997
   tags: [ppt, pptx, slides, academic, defense, groupmeeting, presentation, qa]
 ---
@@ -126,6 +126,23 @@ R01-R16 见 `references/qa_rules.md`；qa_report.json 字段说明同文件。�
   数据文件。样张先行：先出 1 张确认风格再批量。
 - COM 相关（`scripts/export_slides.ps1`、`scripts/_f23_export.ps1`）只在 Windows + 本机
   PowerPoint 可用；其它平台用 `scripts/qa_layout.py` 的几何结果 + 手工目检替代。
+
+## 吸收资产（`absorbed/`）
+
+`absorbed/anthropic-pptx/`（来源 anthropics/skills 的 pptx skill，目录级 Apache-2.0；登记表
+`absorbed-registry.yaml`）——OOXML 结构校验层整组，与本 skill 的生成 / QA 管线互补：
+
+- **结构级第二校验**（schema 驱动）：生成或改稿后可跑 `absorbed/anthropic-pptx/` 里的结构
+  校验入口 `validate.py`（位于其 `scripts/office/` 子包内），其 `validators/pptx.py` 按
+  `schemas/` 的 38 张 ISO/IEC 29500 XSD 校验 OOXML 结构是否合法——布局守卫（R01-R16）查
+  「排得好不好看」，这层查「XML 结构是否规范、PowerPoint 会不会打开报修复」。
+- **`--original` 基线对照**：改稿场景保留原始 deck 作对照基线，只允许差异归因于用户要求的修改。
+- **`thumbnail.py` 降级路径**：PowerPoint COM 不可用时，用其缩略图渲染替代目检。
+- **方法论吸收**（license 存疑只重写不搬文件，见 `absorbed-registry.yaml`）：Breadcrumb Bar /
+  ghost deck test / 时间预算表（10min 报告 ≈ 8-10 页）；DOCX/PDF → pptx 的解析-映射顺序；
+  页级 claim+evidence plan.json 中间表示（L1 闸门机读形态，待落地）。
+- 许可：Apache-2.0，原件 `absorbed/anthropic-pptx/LICENSE.txt` 随包保留、内容未修改；详见包根
+  `THIRD_PARTY.md`。
 
 ## 第三方素材
 
