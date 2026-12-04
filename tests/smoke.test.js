@@ -195,6 +195,11 @@ const GUARD = {
   theme: 'Reference' + 'Deck-Theme',
   userName: 'win' + '11',
   envName: 'pySim' + 'Frac',
+  // school-branded wording must never ship: the branded theme was renamed and
+  // its source theme file is excluded (2026-12-04: a raw pull re-introduced it)
+  school: ('\u6e05' + '\u534e'),
+  schoolTheme: ('thu' + '_violet'),
+  schoolEn: ('Tsing' + 'hua'),
 };
 const baseName = (f) => f.split(/[\\/]/).pop();
 
@@ -216,6 +221,21 @@ for (const file of textFiles) {
   if (/CC BY-NC-SA/.test(text) && !(/THIRD_PARTY/i.test(text) || /THIRD_PARTY\.md$/i.test(file))) contentHits.push(`${rel(file)}: CC BY-NC-SA mention`);
 }
 check('no third-party template referenced by name', contentHits.length === 0, contentHits.length === 0 ? 'none' : contentHits.join('; '));
+
+// no school branding anywhere in the shipped skill tree (files and text)
+const schoolHits = [];
+for (const file of allFiles.filter((f) => f.startsWith(skillDir))) {
+  const name = baseName(file).toLowerCase();
+  if (name.includes(GUARD.schoolTheme) || name.includes(GUARD.schoolEn.toLowerCase())) schoolHits.push(`${rel(file)}: branded file name`);
+}
+for (const file of textFiles.filter((f) => f.startsWith(skillDir))) {
+  if (file === SELF) continue;
+  const text = readFileSync(file, 'utf8');
+  for (const [needle, label] of [[GUARD.school, 'school name'], [GUARD.schoolTheme, 'branded theme name'], [GUARD.schoolEn, 'school name (en)']]) {
+    if (text.includes(needle)) schoolHits.push(`${rel(file)}: ${label}`);
+  }
+}
+check('no school branding ships', schoolHits.length === 0, schoolHits.length === 0 ? 'none' : schoolHits.join('; '));
 
 // skill tree must be free of local paths and project-specific vocabulary
 const leaks = [];

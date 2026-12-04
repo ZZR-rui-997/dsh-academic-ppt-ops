@@ -9,7 +9,7 @@ description: >
   组会/答辩/汇报/做 PPT/改 PPT/出图表页/写公式页/套模板时先读。
 metadata:
   author: ZZR-rui-997
-  version: 1.0.3
+  version: 1.0.4
   tags: [ppt, pptx, slides, academic, defense, groupmeeting, presentation, qa]
 ---
 
