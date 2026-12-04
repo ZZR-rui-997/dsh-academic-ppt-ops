@@ -1,4 +1,4 @@
-﻿# 学术会议报告骨架（15-20 页，20-25 分钟，无目录页）
+# 学术会议报告骨架（15-20 页，20-25 分钟，无目录页）
 
 依据 Peyton Jones「How to give a great research talk」原则：
 听众只需记住一件事；30 秒内给出 motivating example；不要长引言/大纲页/塞满信息。

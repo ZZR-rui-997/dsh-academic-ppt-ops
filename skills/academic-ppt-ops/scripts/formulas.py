@@ -111,13 +111,16 @@ def _translate_latex_body(s, depth=0):
     if depth > 8:
         return s
     # \frac{a}{b} → a/b（L1 无堆叠分式）
-    s = re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}",
+    s = re.sub(r"\\frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}",
                lambda m: f"({m.group(1)})/({m.group(2)})", s)
     # \sqrt{a} → √(a)
-    s = re.sub(r"\\sqrt\{([^{}]*)\}", lambda m: f"√({m.group(1)})", s)
+    s = re.sub(r"\\sqrt\{((?:[^{}]|\{[^{}]*\})*)\}", lambda m: f"√({m.group(1)})", s)
     # \dot{γ} 等音标命令：剥音标保留主体（必须先于普通命令替换）
     s = re.sub(r"\\(dot|ddot|hat|tilde|bar|vec|overline)\{([^{}]*)\}",
                lambda m: m.group(2), s)
+    # \text{...}/\mathrm{...}/\mathbf{...} 剥壳（须先于普通命令替换，否则壳命令名残留）
+    s = re.sub(r"\\(?:text|mathrm|mathbf|bm)\{((?:[^{}]|\{[^{}]*\})*)\}",
+               lambda m: m.group(1), s)
     # \alpha 等命令
     s = re.sub(r"\\([A-Za-z]+)", lambda m: _map_word(m.group(1)) or m.group(1), s)
     # ^{...}/_{...} 与 ^x/_x

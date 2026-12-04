@@ -102,7 +102,6 @@ def _collect(page_no, slide, log):
             "runs": [], "has_chart": getattr(sh, "has_chart", False) and sh.has_chart,
             "is_table": getattr(sh, "has_table", False) and sh.has_table,
             "is_pic": sh.shape_type == 13,  # PICTURE
-            "name": (getattr(sh, "name", "") or ""),
         }
         for p, r in list(_iter_runs(sh)) + list(_iter_table_runs(sh)):
             rec["runs"].append({
@@ -196,26 +195,16 @@ def _r06_pagenum(shapes, page_no, ptype, errors):
     errors.append({"rule": "R06", "page": page_no, "msg": "页码缺失或不在右下角"})
 
 
-CHROME_NAMES = {"title", "pagenum", "title_anchor"}
-
-
-def _is_chrome(rec):
-    return (rec.get("name") or "") in CHROME_NAMES
-
-
 def _r09_elements(shapes, page_no, warns):
     n = sum(1 for r in shapes
-            if (r["texts"] or r["has_chart"] or r["is_pic"] or r["is_table"])
-            and not _is_chrome(r))
+            if r["texts"] or r["has_chart"] or r["is_pic"] or r["is_table"])
     if n > 6:
         warns.append({"rule": "R09", "page": page_no, "msg": f"页面元素 {n} 个（>6，信息密度偏高）"})
 
 
 def _r10_align(shapes, page_no, warns):
     xs = sorted(r["left"] for r in shapes
-                if r["left"] is not None and (r["texts"] or r["has_chart"] or r["is_table"])
-                and not _is_chrome(r)
-                and not (not r.get("fill") and _covering_fill(shapes, r)))
+                if r["left"] is not None and (r["texts"] or r["has_chart"] or r["is_table"]))
     for i in range(1, len(xs)):
         d = xs[i] - xs[i - 1]
         if 0.06 <= d <= 0.15:
@@ -263,46 +252,19 @@ def _r15_assertion(ptype, title, page_no, infos):
                           "msg": f"标题疑非断言句:「{title[:24]}」"})
 
 
-def _covering_fill(shapes, rec):
-    """文本框自身无填充时，取压在其下方的有色形状填充当作背景。
-
-    流程图/卡片页把文字单独摆在一个无填充 textbox 上、底色由下面的圆角矩形
-    提供；只看 textbox 自己的 fill 会把白字判成「白底白字」。
-    """
-    if rec["left"] is None or not rec["w"] or not rec["h"]:
-        return None
-    cx, cy = rec["left"] + rec["w"] / 2, rec["top"] + rec["h"] / 2
-    best = None
-    for other in shapes:
-        f = other.get("fill")
-        if other is rec or not f or len(f) != 6 or f.upper() == "FFFFFF":
-            continue
-        if other["left"] is None or not other["w"] or not other["h"]:
-            continue
-        if (other["left"] <= cx <= other["left"] + other["w"]
-                and other["top"] <= cy <= other["top"] + other["h"]):
-            area = other["w"] * other["h"]
-            if best is None or area < best[0]:
-                best = (area, f)
-    return best[1] if best else None
-
-
 def _r16_contrast(shapes, page_no, warns):
     def lum(hex6):
         r, g, b = (int(hex6[i:i + 2], 16) / 255 for i in (0, 2, 4))
         f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
         return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
     for r in shapes:
-        # 以所在形状的填充色为背景；无填充则看正下方有无有色形状；再不行按白底
+        # 以所在形状的填充色为背景；无填充按白底
         bg_hex = r["fill"] if r["fill"] and len(r["fill"]) == 6 else "FFFFFF"
-        if bg_hex == "FFFFFF":
-            bg_hex = _covering_fill(shapes, r) or "FFFFFF"
         for run in r["runs"]:
             c = run["color"]
             if c and len(c) == 6:
                 try:
-                    la, lb = sorted((lum(bg_hex), lum(c)), reverse=True)
-                    ratio = (la + 0.05) / (lb + 0.05)
+                    ratio = (lum(bg_hex) + 0.05) / (lum(c) + 0.05)
                 except Exception:
                     continue
                 if ratio < 4.5 and not run["bold"]:

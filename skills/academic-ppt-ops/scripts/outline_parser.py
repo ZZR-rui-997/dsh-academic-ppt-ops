@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """outline_parser — 解析 outline.md（YAML 子集，无 PyYAML 依赖）。
 
 outline.md 结构约定（design_dev_plan §3.1）：
@@ -14,7 +14,7 @@ page_budget:
   backup: 3
 ---
 ## cover
-title: 题目
+title: 报告题目
 subtitle: 组会汇报
 notes: 开场白……
 
@@ -205,6 +205,10 @@ def parse_outline(path_or_text):
         nonlocal cur_type, cur_fields, cur_lineno, buf
         if cur_type is not None:
             fields, _ = parser.parse(buf, 0, 0)
+            if not isinstance(fields, dict):
+                # 小节里只有 '- ' 列表项时 parse 返回 list——不是键值块，按空页处理
+                parser.warnings.append(f"小节 {cur_type!r}（第 {cur_lineno} 行）内容不是键值块，已忽略")
+                fields = {}
             notes = fields.pop("notes", "")
             pages.append({"type": cur_type.strip().lower(), "fields": fields,
                           "notes": notes if isinstance(notes, str) else str(notes),

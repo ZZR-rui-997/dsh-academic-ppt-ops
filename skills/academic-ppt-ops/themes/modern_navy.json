@@ -1,0 +1,52 @@
+{
+ "name": "modern_navy",
+ "desc": "现代深蓝·汇报风：左对齐大标题封面 + 主色横带，卡片化要点、彩色表头。适合插件介绍、产品展示类非正式汇报。",
+ "colors": {
+  "primary": "16324F",
+  "accent": "2E86AB",
+  "text": "212529",
+  "muted": "6C757D",
+  "bg": "FFFFFF",
+  "bg_soft": "EEF3F7",
+  "ok": "2A9D8F",
+  "warn": "E9C46A",
+  "danger": "C1554D",
+  "chart_cycle": [
+   "2E86AB",
+   "E76F51",
+   "2A9D8F",
+   "E9C46A",
+   "9B5DE5",
+   "4CC9F0",
+   "F4A261"
+  ]
+ },
+ "fonts": {
+  "heading": "微软雅黑",
+  "body": "微软雅黑",
+  "latin": "Segoe UI"
+ },
+ "type_scale": {
+  "cover_title": 40,
+  "page_title": 26,
+  "section": 30,
+  "body": 18,
+  "caption": 12,
+  "chart_axis": 18,
+  "chart_label": 14
+ },
+ "rules": {
+  "max_colors_on_page": 3,
+  "min_body_pt": 18,
+  "margin_in": 0.5
+ },
+ "decoration": {
+  "title_anchor": "left_bar",
+  "title_bar_height_in": 0.5,
+  "title_bar_width_in": 0.06,
+  "bullet_style": "card",
+  "header_fill": true,
+  "footer": "pagenum_only",
+  "cover": "left_band"
+ }
+}

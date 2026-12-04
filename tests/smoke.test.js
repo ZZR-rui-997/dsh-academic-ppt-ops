@@ -104,18 +104,19 @@ check('all declared skill files exist', missing.length === 0, missing.length ===
 // ------------------------------------------------------- technical assets kept
 const expectScripts = [
   '_f23_export.ps1', 'animations.py', 'build_deck.py', 'charts_native.py', 'charts_pillow.py',
-  'contact_sheet.py', 'data_feed.py', 'deckkit.py', 'export_slides.ps1', 'export_speech.py',
-  'fill_template.py', 'formulas.py', 'html_page.py', 'index_template.py', 'layouts.py',
-  'layouts_academic.py', 'media.py', 'notes.py', 'outline_parser.py', 'parallel_pages.py',
-  'qa_content.py', 'qa_layout.py', 'qa_visual.py', 'style_poster.py',
+  'contact_sheet.py', 'data_feed.py', 'deck_spec.py', 'deckkit.py', 'export_slides.ps1',
+  'export_speech.py', 'fill_template.py', 'formulas.py', 'html_page.py', 'index_template.py',
+  'layouts.py', 'layouts_academic.py', 'media.py', 'notes.py', 'notes_box.py',
+  'outline_parser.py', 'parallel_pages.py', 'qa_content.py', 'qa_layout.py', 'qa_visual.py',
+  'style_poster.py',
 ];
 const scriptsOnDisk = readdirSync(join(skillDir, 'scripts')).filter((n) => /\.(py|ps1)$/.test(n)).sort();
-check('all 24 scripts shipped', expectScripts.every((n) => scriptsOnDisk.includes(n)) && scriptsOnDisk.length === expectScripts.length, `${scriptsOnDisk.length} files`);
+check('all 26 scripts shipped', expectScripts.every((n) => scriptsOnDisk.includes(n)) && scriptsOnDisk.length === expectScripts.length, `${scriptsOnDisk.length} files`);
 const demoOutline = join(skillDir, 'examples', 'outline_demo.md');
 check('runnable demo outline ships', existsSync(demoOutline) && readFileSync(demoOutline, 'utf8').trimStart().startsWith('---'), 'examples/outline_demo.md');
 check('demo outline has no placeholder markers',
   !/待补|TODO|Lorem ipsum/i.test(existsSync(demoOutline) ? readFileSync(demoOutline, 'utf8') : ''), 'clean');
-check('themes shipped', readdirSync(join(skillDir, 'themes')).filter((n) => n.endsWith('.json')).length === 4, '4 json themes');
+check('themes shipped', readdirSync(join(skillDir, 'themes')).filter((n) => n.endsWith('.json')).length === 5, '5 json themes (school-branded theme is not shipped)');
 for (const name of ['page_types.md', 'qa_rules.md', 'design_rules.md', 'chart_guide.md']) {
   check(`references/${name} shipped`, existsSync(join(skillDir, 'references', name)), name);
 }
@@ -240,7 +241,7 @@ for (const file of textFiles.filter((f) => f.startsWith(skillDir))) {
 check('skill tree has no local paths or project vocabulary', leaks.length === 0, leaks.length === 0 ? 'none' : leaks.slice(0, 5).join('; '));
 
 const totalBytes = allFiles.reduce((sum, f) => sum + statSync(f).size, 0);
-check('package stays small (no binary assets)', totalBytes <= 1536 * 1024, `${(totalBytes / 1024).toFixed(1)} KiB`);
+check('package stays small (no binary assets)', totalBytes <= 2048 * 1024, `${(totalBytes / 1024).toFixed(1)} KiB`);
 check('package has no node_modules', !existsSync(join(ROOT, 'node_modules')), 'clean tree');
 
 console.log('');

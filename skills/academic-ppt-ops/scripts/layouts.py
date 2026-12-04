@@ -56,6 +56,9 @@ def _warn_missing(f, keys):
 def cover(slide, theme, f, ctx):
     warns = []
     meta = ctx.get("meta", {})
+    deco = theme.get("decoration") or {}
+    if deco.get("cover") == "left_band":
+        return _cover_left_band(slide, theme, f, ctx, warns)
     title = f.get("title") or meta.get("title") or "（标题待补）"
     if "title" not in f and not meta.get("title"):
         warns.append("cover 缺 title（页面与 front matter 均未提供）")
@@ -78,6 +81,41 @@ def cover(slide, theme, f, ctx):
         deckkit.add_text(slide, theme, 1.0, 5.6, 11.33, 0.6, "   ".join(who),
                          size=18, color="text", align="c")
     return warns
+
+
+def _cover_left_band(slide, theme, f, ctx, warns):
+    """modern_navy 封面变体：左侧主色竖带 + 左对齐标题，底部浅色信息带。"""
+    meta = ctx.get("meta", {})
+    title = f.get("title") or meta.get("title") or "（标题待补）"
+    if "title" not in f and not meta.get("title"):
+        warns.append("cover 缺 title（页面与 front matter 均未提供）")
+    # 左侧竖带
+    deckkit.add_shape(slide, theme, MSO_SHAPE.RECTANGLE, 0.0, 0.0, 0.28, 7.5,
+                      fill="primary", line=None, name="cover_band")
+    # 主标题：左对齐，大字号
+    deckkit.add_text(slide, theme, 0.9, 2.35, 11.6, 1.5, T(title),
+                     size=deckkit.scale(theme, "cover_title", 40), bold=True,
+                     color="primary", font_key="heading", align="l", anchor="m")
+    # 标题下短横条
+    deckkit.add_shape(slide, theme, MSO_SHAPE.RECTANGLE, 0.95, 3.95, 1.6, 0.07,
+                      fill="accent", line=None, name="cover_underline")
+    sub = f.get("subtitle") or meta.get("scenario_label") or ""
+    if sub:
+        deckkit.add_text(slide, theme, 0.9, 4.25, 11.6, 0.7, T(sub),
+                         size=22, color="muted", align="l")
+    who = []
+    for key in ("presenter", "advisor"):
+        v = f.get(key) or meta.get(key)
+        if v:
+            who.append(str(v))
+    date = f.get("date") or meta.get("date")
+    if date:
+        who.append(str(date))
+    if who:
+        deckkit.add_shape(slide, theme, MSO_SHAPE.RECTANGLE, 0.0, 6.55, 13.3333, 0.95,
+                          fill="bg_soft", line=None, name="cover_infoband")
+        deckkit.add_text(slide, theme, 0.95, 6.72, 11.6, 0.6, "   ".join(who),
+                         size=18, color="text", align="l")
 
 
 def toc(slide, theme, f, ctx):
@@ -181,14 +219,51 @@ def bullets(slide, theme, f, ctx):
         warns.append(f"条目数 {n} > 6，违反单页元素 ≤6（R09），建议拆页")
     size = 18 if n <= 5 else 16
     gap = 12 if n <= 5 else 6
+    norm = []
+    for i in items:
+        if isinstance(i, dict):   # {lead, rest} 字典形态（同 two_col）
+            norm.append((str(i.get("lead", "")), T(str(i.get("rest", "")))))
+        else:
+            norm.append(T(str(i)))
+    deco = theme.get("decoration") or {}
+    if deco.get("bullet_style") == "card":
+        _bullets_cards(slide, theme, norm, size)
+        return warns
     deckkit.add_bullets(slide, theme, BODY_L, 1.7, BODY_W, 5.0,
-                        [T(str(i)) for i in items], size=size, gap_pt=gap,
-                        vbalance=True)
+                        norm, size=size, gap_pt=gap, vbalance=True)
     return warns
+
+
+def _bullets_cards(slide, theme, items, size=18):
+    """modern_navy 要点卡片：每条一张圆角浅底卡，lead 加粗主色 + rest 常规。"""
+    n = len(items)
+    y0, hgt, gapin = 1.75, min(0.92, 4.9 / max(n, 1) - 0.12), 0.14
+    for i, it in enumerate(items):
+        y = y0 + i * (hgt + gapin)
+        deckkit.add_shape(slide, theme, MSO_SHAPE.ROUNDED_RECTANGLE,
+                          BODY_L, y, BODY_W, hgt, fill="bg_soft", line=None,
+                          radius=0.18, name=f"card{i + 1}")
+        if isinstance(it, tuple):
+            lead, rest = it
+            deckkit.add_text(slide, theme, BODY_L + 0.28, y + 0.10, 2.6, hgt - 0.2,
+                             T(str(lead)), size=size, bold=True, color="primary",
+                             align="l", anchor="m")
+            deckkit.add_text(slide, theme, BODY_L + 3.0, y + 0.10, BODY_W - 3.28, hgt - 0.2,
+                             T(str(rest)), size=size, color="text", align="l", anchor="m")
+        else:
+            deckkit.add_text(slide, theme, BODY_L + 0.28, y + 0.10, BODY_W - 0.56, hgt - 0.2,
+                             T(str(it)), size=size, color="text", align="l", anchor="m")
 
 
 def two_col(slide, theme, f, ctx):
     warns = []
+    # 嵌套形态归一化：{left:{title,items}, right:{...}} → 顶层 left_title/left_items
+    f = dict(f)
+    for side in ("left", "right"):
+        nest = f.get(side)
+        if isinstance(nest, dict):
+            f.setdefault(f"{side}_title", nest.get("title"))
+            f.setdefault(f"{side}_items", nest.get("items") or nest.get("text"))
     mid = (BODY_L + BODY_R) / 2
     deckkit.add_connector(slide, theme, mid, 1.75, mid, 6.6, color="bg_soft", pt=2)
     for side, x, w in (("left", BODY_L, mid - BODY_L - 0.25),

@@ -13,13 +13,13 @@ registry:
       - absorbed/anthropic-pptx/scripts/office/validators/{base.py, pptx.py, redlining.py, docx.py}
       - absorbed/anthropic-pptx/scripts/office/helpers/{pptx_slide.py, pptx_theme.py, pptx_chart.py}
       - absorbed/anthropic-pptx/scripts/{thumbnail.py, slide_text.py, add_slide.py, clean.py, apply_theme.js}
-      - absorbed/anthropic-pptx/schemas/（29 张 XSD：ISO-IEC29500-4_2016 26 张 +
-        ecma opc 4 张 + mce/mc.xsd）
+      - absorbed/anthropic-pptx/schemas/（38 张 XSD：ISO-IEC29500-4_2016 26 张 +
+        ecma opc 4 张 + mce/mc.xsd + microsoft 7 张）
       - absorbed/anthropic-pptx/LICENSE.txt (Apache-2.0)
     usage: 结构级校验（schema 驱动 validators/pptx.py）并入 L2 布局守卫之后的
       第二道独立校验；--original 基线对照校验思路并入改稿场景；thumbnail.py
       作 COM 渲染目检不可用时的降级路径
-    note: 原仓无 inventory.py（调研报告路径过时）；microsoft wml 扩展 XSD 7 张未下（与本 skill 无关）
+    note: 原仓无 inventory.py（调研报告路径过时）；microsoft wml 扩展 XSD 7 张已在本包 schemas/microsoft/（2026-12-02 盲审更正：初版记「未下」有误）
   - source: Gabberflast/academic-pptx-skill (GitHub ★1,759, license 存疑——repo 元数据 MIT 但 SKILL.md 自称 Proprietary 且 LICENSE 文件 404)
     date: 2026-12-02
     form: 方法论吸收（常量值重写，不整文件搬运——license 风险规避）
