@@ -3,13 +3,15 @@ name: academic-ppt-ops
 description: >
   学术 PPT 制作 skill——组会汇报、学位答辩、学术会议报告三大场景的原生可编辑
   PPTX 生成与修改。31 种学术页型（骨架/内容/强调/分析/学术五组）、五主题
-  （academic_blue/gray_white/blue_gray/violet_academic 低饱和紫/modern_navy 现代深蓝：左带封面、卡片要点、标题锚条）、三层 QA 闸门
+  （academic_blue/gray_white/blue_gray/thu_violet 清华紫/modern_navy 现代深蓝：左带封面、卡片要点、标题锚条）、三层 QA 闸门
   （内容占位/布局守卫 R01-R16/COM 渲染目检）、公式三级（Unicode/OMML/MathML）、
   模拟动画嵌入、模板槽位填充（套现成模板）、讲稿 DOCX 导出、数据直读出图。
   组会/答辩/汇报/做 PPT/改 PPT/出图表页/写公式页/套模板时先读。
+  触发词：做 PPT / 做 PPTX / 组会汇报 / 组会PPT / 学位答辩 / 答辩幻灯 / 学术会议报告 / 汇报幻灯 / 改 PPT / 加
+  一页 / 出图表页 / 写公式页 / 套模板 / 主题换色 / 讲稿 / 动画 / 学术PPT / defense slides。所有学术演示文稿场景。
 metadata:
   author: ZZR-rui-997
-  version: 1.0.4
+  version: 1.0.3
   tags: [ppt, pptx, slides, academic, defense, groupmeeting, presentation, qa]
 ---
 
@@ -110,7 +112,7 @@ build_deck.py 构建期把进度增写审阅面板（WorkBuddy 式「看到制�
 - HTML 特殊视觉页：页型 `html_page`（`scripts/html_page.py`，Edge headless 截图，静态图仅装饰/示意图用）。
 - MCP server：v1.2 可选；DSH 内用 COM + agent-desktop/windows-mcp 控制本地 PowerPoint。
 - 模板槽位（F9）：`scripts/index_template.py` / `fill_template.py`，用户自带模板时先 index 再 fill。
-- 套模板底版（F19 起步）：`templates/` 内置四件套资产（template.pptx+intro.md+detail.json+preview）；有指定模板=必须套（角色缺失不强造）；无指定=生成管线更灵活。fill 铁律：显式地址、editable=false 不动、保留原 run 格式。
+- 套模板底版（F19 起步）：`templates/` 内置四件套资产（template.pptx+intro.md+detail.json+preview）；已有 `thu_v2_flat`（清华紫扁平 9 页，THU-PPT-Theme MIT）。有指定模板=必须套（角色缺失不强造）；无指定=生成管线更灵活。fill 铁律：显式地址、editable=false 不动、保留原 run 格式。
 - 讲稿导出（F17）：`scripts/export_speech.py outline.md -o out/speech.docx`。
 - 图片式生成（F15）：`scripts/style_poster.py`——生图 prompt 翻译（主题色板→workbuddy_draw_image 调用）+ AI 生成图 provenance 备注审计；角色白名单 cover_bg/section_bg/promo_bg/decor，答辩/正文数据页 guard 拒绝（结果图必须真实文件）。样张先行：先出 1 张确认风格再批量。
 
