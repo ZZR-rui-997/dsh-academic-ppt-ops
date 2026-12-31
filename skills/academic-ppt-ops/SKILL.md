@@ -3,7 +3,7 @@ name: academic-ppt-ops
 description: >
   学术 PPT 制作 skill——组会汇报、学位答辩、学术会议报告三大场景的原生可编辑
   PPTX 生成与修改。31 种学术页型（骨架/内容/强调/分析/学术五组）、五主题
-  （academic_blue/gray_white/blue_gray/thu_violet 清华紫/modern_navy 现代深蓝：左带封面、卡片要点、标题锚条）、三层 QA 闸门
+  （academic_blue/gray_white/blue_gray/modern_navy 现代深蓝/violet_academic 紫色学术：左带封面、卡片要点、标题锚条）、三层 QA 闸门
   （内容占位/布局守卫 R01-R16/COM 渲染目检）、公式三级（Unicode/OMML/MathML）、
   模拟动画嵌入、模板槽位填充（套现成模板）、讲稿 DOCX 导出、数据直读出图。
   组会/答辩/汇报/做 PPT/改 PPT/出图表页/写公式页/套模板时先读。
@@ -11,7 +11,7 @@ description: >
   一页 / 出图表页 / 写公式页 / 套模板 / 主题换色 / 讲稿 / 动画 / 学术PPT / defense slides。所有学术演示文稿场景。
 metadata:
   author: ZZR-rui-997
-  version: 1.0.3
+  version: 1.0.4
   tags: [ppt, pptx, slides, academic, defense, groupmeeting, presentation, qa]
 ---
 
@@ -50,8 +50,10 @@ python-pptx 结构化生成（非图片贴片），31 种学术页型，三层 Q
    & $PY scripts/qa_content.py out\deck.pptx --build-log out\deck.build_log.json --outline examples\outline_xxx.md
    & $PY scripts/qa_layout.py  out\deck.pptx --build-log out\deck.build_log.json --outline examples\outline_xxx.md
    & $PY scripts/qa_visual.py  out\deck.pptx --out-dir out\render
+   & $PY scripts/qa_bg_contrast.py out\deck.pptx --render-dir out\render
    ```
    通过标准：**0 error**（warn 逐条确认）；COM 渲染成功 ≠ 通过，必须逐页看 PNG/contact_sheet。
+   `qa_bg_contrast.py` 是 R16b 真实衬底色/图片像素对比度补充检查（warn 级，补 R16 透明文本框一律按白底看的盲区；需先跑 `qa_visual` 才有渲染图喂给它）。
 5. **交付**（停点2）：deck + qa_report.json + 渲染预览，一起给用户。
    **实时预览约定**：QA 渲染完成后立即 `present` 两件——`out/render/contact_sheet.png`（全页拼图）+ 用户当前关注页的单页 PNG；用户点击交付卡片即在右栏放大查看（DSH 内置图片预览）。逐轮修改时每轮渲染后都 present 改动页，实现"边做边看"。
    **审阅面板约定**：qa_visual.py 现在会把 manifest.json（页号+PNG+QA 摘要）同步写一份到 `~/.dsh/sidebar-quote/ppt-review/latest/manifest.json`——DSH 设置→插件→「PPT 审阅」tab 每 1.5 秒轮询它，渲染页逐张出现；用户在面板里给页面打四档批注（保留/要改/删/存疑）+ 文字批注后点「保存批注给 skill」，批注落在 `~/.dsh/sidebar-quote/ppt-review/latest/deck-notes\notes.json`。
@@ -112,7 +114,7 @@ build_deck.py 构建期把进度增写审阅面板（WorkBuddy 式「看到制�
 - HTML 特殊视觉页：页型 `html_page`（`scripts/html_page.py`，Edge headless 截图，静态图仅装饰/示意图用）。
 - MCP server：v1.2 可选；DSH 内用 COM + agent-desktop/windows-mcp 控制本地 PowerPoint。
 - 模板槽位（F9）：`scripts/index_template.py` / `fill_template.py`，用户自带模板时先 index 再 fill。
-- 套模板底版（F19 起步）：`templates/` 内置四件套资产（template.pptx+intro.md+detail.json+preview）；已有 `thu_v2_flat`（清华紫扁平 9 页，THU-PPT-Theme MIT）。有指定模板=必须套（角色缺失不强造）；无指定=生成管线更灵活。fill 铁律：显式地址、editable=false 不动、保留原 run 格式。
+- 套模板底版（F19 起步）：支持用户指定模板/底版（角色缺失不强造）；无指定=生成管线更灵活。fill 铁律：显式地址、editable=false 不动、保留原 run 格式。
 - 讲稿导出（F17）：`scripts/export_speech.py outline.md -o out/speech.docx`。
 - 图片式生成（F15）：`scripts/style_poster.py`——生图 prompt 翻译（主题色板→workbuddy_draw_image 调用）+ AI 生成图 provenance 备注审计；角色白名单 cover_bg/section_bg/promo_bg/decor，答辩/正文数据页 guard 拒绝（结果图必须真实文件）。样张先行：先出 1 张确认风格再批量。
 

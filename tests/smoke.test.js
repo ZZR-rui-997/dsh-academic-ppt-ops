@@ -107,11 +107,11 @@ const expectScripts = [
   'contact_sheet.py', 'data_feed.py', 'deck_spec.py', 'deckkit.py', 'export_slides.ps1',
   'export_speech.py', 'fill_template.py', 'formulas.py', 'html_page.py', 'index_template.py',
   'layouts.py', 'layouts_academic.py', 'media.py', 'notes.py', 'notes_box.py',
-  'outline_parser.py', 'parallel_pages.py', 'qa_content.py', 'qa_layout.py', 'qa_visual.py',
+  'outline_parser.py', 'parallel_pages.py', 'qa_content.py', 'qa_layout.py', 'qa_bg_contrast.py', 'qa_visual.py',
   'style_poster.py',
 ];
 const scriptsOnDisk = readdirSync(join(skillDir, 'scripts')).filter((n) => /\.(py|ps1)$/.test(n)).sort();
-check('all 26 scripts shipped', expectScripts.every((n) => scriptsOnDisk.includes(n)) && scriptsOnDisk.length === expectScripts.length, `${scriptsOnDisk.length} files`);
+check('all 27 scripts shipped', expectScripts.every((n) => scriptsOnDisk.includes(n)) && scriptsOnDisk.length === expectScripts.length, `${scriptsOnDisk.length} files`);
 const demoOutline = join(skillDir, 'examples', 'outline_demo.md');
 check('runnable demo outline ships', existsSync(demoOutline) && readFileSync(demoOutline, 'utf8').trimStart().startsWith('---'), 'examples/outline_demo.md');
 check('demo outline has no placeholder markers',
@@ -178,7 +178,7 @@ check('package version matches SKILL.md metadata.version', (() => {
 })(), pkg.version);
 check('package license', pkg.license === 'MIT', pkg.license);
 check('package author', pkg.author === 'ZZR-rui-997', pkg.author);
-check('engines pin dsh range', pkg.engines && pkg.engines.dsh === '>=0.2.2-rc.1 <0.3.0', pkg.engines && pkg.engines.dsh);
+check('engines pin dsh range', pkg.engines && pkg.engines.dsh === '>=0.2.2-rc.1 <0.5.0', pkg.engines && pkg.engines.dsh);
 check('engines require node 22', pkg.engines && pkg.engines.node === '>=22.0.0', pkg.engines && pkg.engines.node);
 check('bundle patch is declared', pkg.dsh && pkg.dsh.bundle && pkg.dsh.bundle.patch === './cordis.patch.yml', pkg.dsh && pkg.dsh.bundle && pkg.dsh.bundle.patch);
 for (const url of [pkg.homepage, pkg.repository && pkg.repository.url, pkg.bugs && pkg.bugs.url]) {

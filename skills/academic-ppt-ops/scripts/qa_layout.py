@@ -264,7 +264,8 @@ def _r16_contrast(shapes, page_no, warns):
             c = run["color"]
             if c and len(c) == 6:
                 try:
-                    ratio = (lum(bg_hex) + 0.05) / (lum(c) + 0.05)
+                    l_fg, l_bg = lum(c), lum(bg_hex)
+                    ratio = (max(l_fg, l_bg) + 0.05) / (min(l_fg, l_bg) + 0.05)
                 except Exception:
                     continue
                 if ratio < 4.5 and not run["bold"]:
