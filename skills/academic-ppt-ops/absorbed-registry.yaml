@@ -37,3 +37,17 @@ registry:
     form: 机制参照（plan.json 页级 claim+evidence 中间表示）
     at: 内容占位闸门的中间产物口径参照
     usage: 页级「主张+证据」计划文件可作 L1 内容占位闸门的机读形态，后续完善时落地
+  - source: hugohe3/ppt-master@10418bdd618ac3258cf21e7986b2564490aec17e (v8.6.0)
+    date: '2027-01-01'
+    license: MIT (Copyright (c) 2025-2026 Hugo He)
+    form: 代码资产单摘+自包含适配（D-6 静态审查后剥离 sibling 闭包）
+    at: scripts/ppt_offline_precheck.py（附 scripts/LICENSE-ppt-master.txt）
+    asset_files:
+    - scripts/ppt_offline_precheck.py（preflight.py 的 active_python_path/format_cli_command/_parse_pep440_basic/_version_satisfies_min/_marker_matches
+      + text_measure.py 避头点字符集与 cjk_orphan_length + 自包含 stdlib 字宽估计/折行）
+    - scripts/LICENSE-ppt-master.txt（上游 MIT LICENSE 原文）
+    usage: 制作 PPT 前用 --check-json 离线核当前解释器身份与 python-pptx/lxml/Pillow 版本（防 python 解释器混用），用 wrap_cjk_text 预检长中文文本折行避头点与孤行字
+    note: D-6 静态审查：原仓 text_measure.py 硬依赖 svg_to_pptx.drawingml.* / font_resolver / project_specs 等 6 组 sibling 模块，preflight.py
+      另依赖 console_encoding/font_assets 与字体缓存；故仅单摘纯 stdlib 判据段并自包含重写宽度估计。明确排除 attribution_guard.py 自署名守卫、联网字体下载/嵌入、外部校准缓存写入与
+      subprocess fc-match/pip 调用。自检：--selftest 与 python-pptx 1.0.2/lxml 6.1.3 --check-json 在 bundled 3.12.14 与 数值计算虚拟环境
+      4/4 PASS。

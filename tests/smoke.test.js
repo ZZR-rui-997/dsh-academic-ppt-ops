@@ -108,10 +108,10 @@ const expectScripts = [
   'export_speech.py', 'fill_template.py', 'formulas.py', 'html_page.py', 'index_template.py',
   'layouts.py', 'layouts_academic.py', 'media.py', 'notes.py', 'notes_box.py',
   'outline_parser.py', 'parallel_pages.py', 'qa_content.py', 'qa_layout.py', 'qa_bg_contrast.py', 'qa_visual.py',
-  'style_poster.py',
+  'style_poster.py', 'ppt_offline_precheck.py',
 ];
 const scriptsOnDisk = readdirSync(join(skillDir, 'scripts')).filter((n) => /\.(py|ps1)$/.test(n)).sort();
-check('all 26 scripts shipped', expectScripts.every((n) => scriptsOnDisk.includes(n)) && scriptsOnDisk.length === expectScripts.length, `${scriptsOnDisk.length} files`);
+check('all 27 scripts shipped', expectScripts.every((n) => scriptsOnDisk.includes(n)) && scriptsOnDisk.length === expectScripts.length, `${scriptsOnDisk.length} files`);
 const demoOutline = join(skillDir, 'examples', 'outline_demo.md');
 check('runnable demo outline ships', existsSync(demoOutline) && readFileSync(demoOutline, 'utf8').trimStart().startsWith('---'), 'examples/outline_demo.md');
 check('demo outline has no placeholder markers',

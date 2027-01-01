@@ -11,7 +11,7 @@ description: >
   一页 / 出图表页 / 写公式页 / 套模板 / 主题换色 / 讲稿 / 动画 / 学术PPT / defense slides。所有学术演示文稿场景。
 metadata:
   author: ZZR-rui-997
-  version: 1.0.6
+  version: 1.0.7
   tags: [ppt, pptx, slides, academic, defense, groupmeeting, presentation, qa]
 ---
 

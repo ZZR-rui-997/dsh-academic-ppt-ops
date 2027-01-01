@@ -65,3 +65,8 @@ official **pptx** skill, distributed under the **Apache-2.0** licence.
   reference and its theme renders are still **not** in this package; they remain in the
   maintainer's local skill copy only, and the `thu_v2_flat` template and its page images
   are likewise still absent even though upstream made them available under MIT.
+
+## ppt-master (partial stdlib extraction: scripts/ppt_offline_precheck.py)
+- Upstream: https://github.com/hugohe3/ppt-master @ 10418bdd618ac3258cf21e7986b2564490aec17e (v8.6.0)
+- License: MIT, Copyright (c) 2025-2026 Hugo He (full license text in skills/academic-ppt-ops/scripts/LICENSE-ppt-master.txt)
+- Scope: offline Python/package precheck helpers and CJK line-break/orphan rules; excludes attribution guard, network font downloads and calibration cache writes.
