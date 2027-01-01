@@ -103,7 +103,7 @@ check('all declared skill files exist', missing.length === 0, missing.length ===
 
 // ------------------------------------------------------- technical assets kept
 const expectScripts = [
-  '_f23_export.ps1', 'animations.py', 'build_deck.py', 'charts_native.py', 'charts_pillow.py',
+  'animations.py', 'build_deck.py', 'charts_native.py', 'charts_pillow.py',
   'contact_sheet.py', 'data_feed.py', 'deck_spec.py', 'deckkit.py', 'export_slides.ps1',
   'export_speech.py', 'fill_template.py', 'formulas.py', 'html_page.py', 'index_template.py',
   'layouts.py', 'layouts_academic.py', 'media.py', 'notes.py', 'notes_box.py',
@@ -111,7 +111,7 @@ const expectScripts = [
   'style_poster.py',
 ];
 const scriptsOnDisk = readdirSync(join(skillDir, 'scripts')).filter((n) => /\.(py|ps1)$/.test(n)).sort();
-check('all 27 scripts shipped', expectScripts.every((n) => scriptsOnDisk.includes(n)) && scriptsOnDisk.length === expectScripts.length, `${scriptsOnDisk.length} files`);
+check('all 26 scripts shipped', expectScripts.every((n) => scriptsOnDisk.includes(n)) && scriptsOnDisk.length === expectScripts.length, `${scriptsOnDisk.length} files`);
 const demoOutline = join(skillDir, 'examples', 'outline_demo.md');
 check('runnable demo outline ships', existsSync(demoOutline) && readFileSync(demoOutline, 'utf8').trimStart().startsWith('---'), 'examples/outline_demo.md');
 check('demo outline has no placeholder markers',

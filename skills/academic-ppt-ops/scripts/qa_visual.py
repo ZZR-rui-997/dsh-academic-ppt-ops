@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """qa_visual — QA③渲染目检调度（design_dev_plan §5 F7）。
 
-流程：调 export_slides.ps1（PowerPoint COM）导出逐页 PNG → contact_sheet 拼总览。
+流程：调 export_slides.ps1（F33 双引擎：默认 -Engine auto，WPS KWPP 优先、PowerPoint COM 回退）导出逐页 PNG → contact_sheet 拼总览。
 COM 渲染 ≠ 通过：导出成功只说明文件能被 PowerPoint 打开并渲染；
 真实判定由 agent/人逐页看图（ qa_report.json 的 error 项仅作旁证）。
 
